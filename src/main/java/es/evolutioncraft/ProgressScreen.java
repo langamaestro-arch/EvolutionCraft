@@ -201,7 +201,8 @@ public final class ProgressScreen extends Screen {
     private static boolean flag(JsonObject o,String k){return o.has(k)&&o.get(k).getAsBoolean();}
     private String action(JsonObject o){
         if(o==null)return "";
-        if(tab==0&&flag(o,"tribute")&&flag(o,"canDeliver"))return "ENTREGAR";
+        if(tab==0&&o.has("tribute")&&!flag(o,"done"))return "ENTREGAR";
+        if(tab==8&&val(o,"id").equals("victory_trophies")&&!flag(o,"done"))return "ENTREGAR 10";
         if(tab==12&&flag(o,"ready"))return "RECLAMAR";
         if(tab==22&&flag(o,"ready"))return "RECLAMAR";
         if(tab==23){String s=val(o,"epicStatus");return s.equals("offer")&&flag(o,"canAccept")?"ACEPTAR":s.equals("active")?(flag(o,"ready")?"RECLAMAR":"ABANDONAR"):"";}
@@ -213,6 +214,7 @@ public final class ProgressScreen extends Screen {
         if(o==null||a.isEmpty())return;
         String cmd= switch(tab){
             case 0 -> "ectributo entregar";
+            case 8 -> "ectributo trofeos";
             case 12 -> "ecreclamar "+val(o,"id");
             case 22 -> "ecrango "+val(o,"id");
             case 23 -> "ecepico "+a.toLowerCase(Locale.ROOT)+" "+val(o,"id");
@@ -520,7 +522,7 @@ public final class ProgressScreen extends Screen {
         if(s.contains("derrotar"))return "category_bosses";
         String material=s.contains("netherita")?"netherite":s.contains("diamante")?"diamond":s.contains("hierro")?"iron":s.contains("cobre")?"copper":s.contains("piedra")?"stone":s.contains("madera")?"wooden":stage==0?"wooden":stage==1?"stone":stage==2?"copper":stage==3?"iron":"diamond";
         if(s.contains("thoridrop"))return "objective_thoridrop";
-        if(s.contains("tributo"))return "objective_tribute";
+        if(s.contains("tributo")||s.contains("trofeos de victoria"))return "objective_tribute";
         if(s.contains("comerciar")||s.contains("intercambiar"))return "objective_trade";
         if(s.contains("maestria")&&s.contains("explor"))return "hud_explore";
         if(s.contains("maestria"))return "objective_mastery";

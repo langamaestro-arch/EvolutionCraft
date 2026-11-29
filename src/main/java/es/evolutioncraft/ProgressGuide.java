@@ -41,6 +41,13 @@ public final class ProgressGuide {
                         return Command.SINGLE_SUCCESS;
                     })))));
         event.getDispatcher().register(Commands.literal("ectributo")
+            .then(Commands.literal("trofeos").executes(ctx->{
+                ServerPlayer player=ctx.getSource().getPlayerOrException();
+                boolean done=ThoridropTribute.deliverTrophies(player);
+                player.sendSystemMessage(Component.literal(done?"§a10 trofeos entregados.":"§cNecesitas 10 trofeos de victoria sin entregar previamente."),true);
+                PacketDistributor.sendToPlayer(player,new GuidePayload(GuideData.snapshot(player)));
+                return done?Command.SINGLE_SUCCESS:0;
+            }))
             .then(Commands.literal("entregar").executes(ctx->{
                 ServerPlayer player=ctx.getSource().getPlayerOrException();
                 int target=ProgressStore.get(player).era()+1;

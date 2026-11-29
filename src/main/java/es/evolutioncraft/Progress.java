@@ -87,6 +87,8 @@ public final class Progress {
     /** Integración opcional Thoridrop. La migración conserva la era ya alcanzada. */
     public boolean thoridropMigrated=false;
     public int thoridropGrandfatherEra=0;
+    public boolean thoridropEndTrophiesPaid=false;
+    public transient int thoridropEndTrophies=0;
     public Set<Integer> thoridropTributes=new HashSet<>();
     public transient boolean thoridropGateActive=false;
     public transient int thoridropNormalWins=0,thoridropMythicWins=0,thoridropLegendaryWins=0;

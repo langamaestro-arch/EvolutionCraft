@@ -36,6 +36,13 @@ final class DimensionObjectives {
             if(p.nicktaleDimensionGateActive)NicktaleDimensionGate.addEndGoals(g,p);
             goal(g,"advancements","Avances originales ("+p.advancements.size()+"/"+endAchievements+")",p.advancements.size()>=endAchievements);
             goal(g,"nether_biomes","Explorar los biomas del Nether",p.advancements.contains("minecraft:nether/explore_nether"));
+            if(p.thoridropGateActive){
+                goal(g,"victory_trophies","Trofeos de victoria: "+(p.thoridropEndTrophiesPaid?"ENTREGADOS":Math.min(10,p.thoridropEndTrophies)+"/10"),p.thoridropEndTrophiesPaid);
+                JsonArray goals=g.getAsJsonArray("goals");
+                JsonObject trophy=goals.get(goals.size()-1).getAsJsonObject();
+                trophy.addProperty("canDeliver",!p.thoridropEndTrophiesPaid&&p.thoridropEndTrophies>=10);
+                trophy.addProperty("description","Completa desafíos legendarios de Thoridrop y entrega 10 trofeos de victoria desde tu inventario.");
+            }
         }
         EliteMobGate.addGoals(g,p,end);
         if(p.adminDimensionObjectives!=null){

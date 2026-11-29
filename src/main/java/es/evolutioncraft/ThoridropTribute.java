@@ -16,6 +16,30 @@ import java.util.UUID;
  */
 public final class ThoridropTribute {
     private ThoridropTribute(){}
+    public static final String TROPHY="thoridrop:victory_trophy";
+    public static int trophyCount(ServerPlayer player){
+        int count=0;
+        for(int i=0;i<36;i++){
+            ItemStack stack=player.getInventory().getItem(i);
+            if(!stack.isEmpty()&&BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(TROPHY))count+=stack.getCount();
+        }
+        return count;
+    }
+    public static boolean deliverTrophies(ServerPlayer player){
+        Progress p=ProgressStore.get(player);
+        if(!active(player)||p.thoridropEndTrophiesPaid||trophyCount(player)<10)return false;
+        int left=10;
+        for(int i=0;i<36&&left>0;i++){
+            ItemStack stack=player.getInventory().getItem(i);
+            if(!stack.isEmpty()&&BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(TROPHY)){
+                int take=Math.min(left,stack.getCount());stack.shrink(take);left-=take;
+            }
+        }
+        player.getInventory().setChanged();
+        p.thoridropEndTrophiesPaid=true;
+        ProgressStore.save(player);
+        return true;
+    }
     public static final String FRAGMENT="thoridrop:supply_fragment";
     // Resolve the optional Thoridrop method once, not for every stat read.
     private static volatile Method statsMethod;
@@ -60,6 +84,7 @@ public final class ThoridropTribute {
         boolean enabled=active(player);
         p.thoridropGateActive=enabled;
         if(!enabled)return;
+        p.thoridropEndTrophies=trophyCount(player);
         if(!p.thoridropMigrated){
             // Snapshot of the OLD earned era before enabling the new gate.
             p.thoridropGrandfatherEra=p.legacyEra();
